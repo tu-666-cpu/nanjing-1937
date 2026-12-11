@@ -1,0 +1,20 @@
+; ================= 结局 C：较好的推演 =================
+setVar:grade=3;
+changeBg:river.jpg -next;
+bgm:river.mp3 -next;
+playEffect:sfx-bell.mp3 -next;
+:【十二月十三日 · 有组织的撤退】
+:命令在十二日下午就写清楚了：哪个师往东，哪个师渡江，哪个渡口，几点开始。
+:挹江门在午夜前打开，宪兵在两侧排成人墙。
+:下关的船按吨位编号，建制完整的部队先上，散兵被编成临时连。
+:十三日拂晓，日军入城。江对岸清点人数时，比预想的多出了几万人。
+
+:【组织度评分】
+:组织分 {d_score}　市民疏散 {d_evac}　撤退组织 {d_retreat}
+:城防压力 {d_pressure}　士气 {d_morale}　指挥控制 {d_ctrl}
+:总评 {d_total}
+:评价：城仍然陷了。但命令传到了团，船靠上了岸，人过了江。这是一支军队在失败中能守住的最后一样东西。
+
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/coda.txt;

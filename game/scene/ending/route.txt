@@ -1,0 +1,89 @@
+; ============================================
+; 结局路由：按八天累积的组织度判定
+; total = 组织分 + 市民疏散 + 撤退组织 - 城防压力
+; 优先级：崩溃 > 下关奇迹 > 血战到底 > 最佳 > 较好 > 基线
+; ============================================
+setVar:total=score+evac+retreat-pressure;
+
+; 显示钳制：结局页只读 d_ 值，判定仍用真值
+setVar:d_score=score;
+jumpLabel:ed_score -when=d_score>=0;
+setVar:d_score=0;
+label:ed_score;
+setVar:d_evac=evac;
+jumpLabel:ed_evac -when=d_evac>=0;
+setVar:d_evac=0;
+label:ed_evac;
+setVar:d_retreat=retreat;
+jumpLabel:ed_retreat -when=d_retreat>=0;
+setVar:d_retreat=0;
+label:ed_retreat;
+setVar:d_pressure=pressure;
+jumpLabel:ed_pressure -when=d_pressure>=0;
+setVar:d_pressure=0;
+label:ed_pressure;
+setVar:d_morale=morale;
+jumpLabel:ed_morale -when=d_morale>=0;
+setVar:d_morale=0;
+label:ed_morale;
+setVar:d_ctrl=ctrl;
+jumpLabel:ed_ctrl -when=d_ctrl>=0;
+setVar:d_ctrl=0;
+label:ed_ctrl;
+setVar:d_total=total;
+jumpLabel:ed_total -when=d_total>=0;
+setVar:d_total=0;
+label:ed_total;
+setVar:d_intl=intl;
+jumpLabel:ed_intl -when=d_intl>=0;
+setVar:d_intl=0;
+label:ed_intl;
+setVar:d_unit=unit;
+jumpLabel:ed_unit -when=d_unit>=0;
+setVar:d_unit=0;
+label:ed_unit;
+setVar:d_ammo=ammo;
+jumpLabel:ed_ammo -when=d_ammo>=0;
+setVar:d_ammo=0;
+label:ed_ammo;
+setVar:d_fort=fort;
+jumpLabel:ed_fort -when=d_fort>=0;
+setVar:d_fort=0;
+label:ed_fort;
+setVar:d_boats=boats;
+jumpLabel:ed_boats -when=d_boats>=0;
+setVar:d_boats=0;
+label:ed_boats;
+
+; 1. 更早崩溃（城防压力过大，或士气彻底崩盘）
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/early.txt -when=pressure>=96;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/early.txt -when=morale<=16;
+
+; 2. 下关奇迹（征船足够，撤退有船可渡）
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/exodus.txt -when=boats>=4;
+
+; 3. 血战到底（工事构筑足够，防线撑到最后）
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/stand.txt -when=fort>=110;
+
+; 4. 最佳推演（总评高，且国际关注足够）
+jumpLabel:route_good -when=intl<55;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/best.txt -when=total>=150;
+jumpLabel:route_good;
+
+label:route_good;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/good.txt -when=total>=105;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/base.txt;

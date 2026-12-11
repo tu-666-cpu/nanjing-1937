@@ -1,0 +1,8 @@
+Game_name:金陵1937：最后的八天;
+Game_key:jinling1937;
+Title_img:title.jpg;
+Title_bgm:title.mp3;
+Game_Logo:none;
+Enable_Appreciation:false;
+Enable_Continue:true;
+Enable_flowchart:false;

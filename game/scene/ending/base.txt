@@ -1,0 +1,19 @@
+; ================= 结局 B：历史基线 =================
+setVar:grade=2;
+changeBg:river.jpg -next;
+bgm:river.mp3 -next;
+playEffect:sfx-crowd.mp3 -next;
+:【十二月十三日 · 城陷】
+:十二日夜间，撤退命令在传达中被层层改写。挹江门仍然封着，江边没有编好的船。
+:十三日拂晓，日军入城。
+:此后六周，南京城内外发生了人类历史上最黑暗的暴行之一。三十万同胞遇难。
+
+:【组织度评分】
+:组织分 {d_score}　市民疏散 {d_evac}　撤退组织 {d_retreat}
+:城防压力 {d_pressure}　士气 {d_morale}　指挥控制 {d_ctrl}
+:总评 {d_total}
+:评价：这与历史的走向大体重合。城陷不可避免，但溃退中的混乱本可以减少。
+
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/coda.txt;

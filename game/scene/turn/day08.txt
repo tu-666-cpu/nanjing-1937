@@ -1,0 +1,118 @@
+; 十二月八日
+setVar:dayLabel=十二月八日;
+changeBg:wall.jpg -next;
+bgm:wall.mp3 -next;
+:【十二月八日 · 复廓】
+; 转场：态势图推近 → 穿云 → 落到城墙
+video:trans_map.mp4;
+jumpLabel:open_hold -when=tangshan==1;
+jumpLabel:open_pull -when=tangshan==0;
+jumpLabel:open_lost;
+
+label:open_hold;
+:秣陵镇失守。淳化、汤山、龙潭相继被突破。
+:汤山守到最后一天。第66军在山脊上耗光了最后几个营，阵地是在弹药打完之后丢的。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:第51师301团代团长纪鸿儒重伤，连排伤亡一千四百余人，已经丧失战斗力。
+jumpLabel:open_end;
+
+label:open_pull;
+:秣陵镇失守。淳化、龙潭相继被突破。
+:汤山方向始终没有打成。第66军早撤进城，那道山脊空了两天，日军是从空阵地上绕过来的——没有战斗，也就没有迟滞。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:第51师301团代团长纪鸿儒重伤，连排伤亡一千四百余人，已经丧失战斗力。
+jumpLabel:open_end;
+
+label:open_lost;
+:秣陵镇失守。淳化、龙潭相继被突破。
+:汤山是六日夜里丢的。第66军退到句容以西，收拢起来的不到三个营。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:第51师301团代团长纪鸿儒重伤，连排伤亡一千四百余人，已经丧失战斗力。
+jumpLabel:open_end;
+
+label:open_end;
+刘参谋:下午四时，卫戍司令部下达“卫参作字第28号”，全线退守复廓阵地。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:复廓就是城墙本身。再往后退，就是江。
+
+label:c0_menu;
+changeFigure:tang.png -id=R -right -next;
+唐长官:退守复廓，城外的工事怎么办。
+choose:炸桥、破路，迟滞日军跟进:c0_o0|保留通路，方便后续部队撤入:c0_o1|炸桥并同时封锁城门，只出不进:c0_o2;
+label:c0_o0;
+setVar:pressure=pressure-6;
+setVar:fort=fort+5;
+setVar:evac=evac-4;
+setVar:score=score+8;
+:城外几座桥全炸了，公路挖成锯齿。日军推进慢了两天，城里的粮车也进不来了。
+changeFigure:none -id=R -next;
+刘参谋:挡敌人两天，也挡自己两天。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:unit=unit+6;
+setVar:retreat=retreat+8;
+setVar:pressure=pressure+5;
+setVar:score=score+6;
+:通路留着，散兵一批批退进城。日军的先头也跟着进来了。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:门开着，谁都能进。
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:fort=fort+9;
+setVar:ctrl=ctrl+6;
+setVar:unit=unit-7;
+setVar:score=score+4;
+:城门落锁。城外还有成建制的部队在敲，没人开。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:门是我锁的。账记我头上。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+萧队长:下关的船，现在还剩不到四成能开。
+choose:提前控制所有渡船，编成渡江船队:c1_o0|只征用大船，小船留给市民:c1_o1|封江，任何船只不得私渡:c1_o2;
+label:c1_o0;
+setVar:boats=boats+2;
+setVar:retreat=retreat+14;
+setVar:evac=evac+6;
+setVar:score=score+10;
+:船队按吨位编组，每船定员定额。船工领了口令和灯号。
+萧队长:到时候一声令下，船能靠岸。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:evac=evac+14;
+setVar:retreat=retreat+4;
+setVar:score=score+7;
+setVar:intl=intl+8;
+:小舢板一条条下水，载着家小往江北去。大船集中在三汊河。
+changeFigure:zhou.png -id=R -right -next;
+周先生:船小，可坐的都是命。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:ctrl=ctrl+10;
+setVar:evac=evac-10;
+setVar:morale=morale-5;
+setVar:score=score+2;
+setVar:intl=intl-6;
+:江面空了。封江的命令执行得很彻底，连渔船都被拖上岸。
+周先生:你们把江也锁了。
+jumpLabel:c1_end;
+label:c1_end;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+
+:【史实对照】十二月八日，日军第6师团占领秣陵镇，淳化、汤山、龙潭相继失守。
+:当日下午四时，卫戍司令部下达“卫参作字第28号”命令，全线退守复廓阵地。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day09.txt;

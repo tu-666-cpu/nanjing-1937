@@ -1,0 +1,7 @@
+; 停留页：不重开，就地停住
+changeBg:memorial.jpg -next;
+bgm:memorial.mp3 -next;
+:风从江面上过来。
+:这个冬天会过去，这座城会重新站起来。
+:记住他们。
+end;

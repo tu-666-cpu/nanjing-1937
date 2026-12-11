@@ -1,0 +1,218 @@
+/* 金陵1937：最后的八天 —— 自定义界面样式
+   注意：WebGAL 的台词是「占位层 + 渐变填充层 + 描边层」三层绝对定位叠字，
+   任何 letter-spacing / font-size 覆盖都会让三层错位，出现重影。
+   因此这里只调整盒模型（高度、内边距、配色），不动字号与字距。 */
+
+/* ============ 主文本框 ============
+   引擎默认是 linear-gradient(#f5f7fa,#bdc6de) 的浅灰白，
+   而台词色是 #fff —— 白字压浅灰，正文基本读不出来。
+   改成深色玻璃：与背景（#2B556E 系）同色相但更暗，
+   顶部一条细金线收边，右端保留引擎的大圆角轮廓。 */
+div[class*="_TextBox_Background_"] {
+  background: linear-gradient(
+    100deg,
+    rgba(7, 11, 17, 0.90) 0%,
+    rgba(9, 14, 21, 0.86) 42%,
+    rgba(6, 9, 14, 0.92) 100%
+  ) !important;
+  border-top: 1px solid rgba(206, 150, 96, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(238, 228, 206, 0.06),
+    0 -18px 48px rgba(0, 0, 0, 0.42);
+}
+
+/* 主文本框：略抬高，保证两行长中文不被裁 */
+div[class*="_TextBox_main_"]:not([class*="miniavatarOff"]) {
+  min-height: 352px;
+  max-height: 352px;
+  padding: 1.4em 80px 72px 208px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* 无立绘时的左对齐版 */
+div[class*="_TextBox_main_miniavatarOff"] {
+  padding-left: 104px;
+  padding-right: 104px;
+  padding-top: 1.4em;
+}
+
+/* 角色名牌：引擎默认 #0b346e 亮蓝，和深色玻璃不搭。
+   改成同一套深色底 + 金线，字色保持引擎的浅色。 */
+div[class*="_TextBox_ShowName_Background_"] {
+  background: linear-gradient(
+    100deg,
+    rgba(24, 18, 12, 0.94) 0%,
+    rgba(12, 10, 8, 0.88) 100%
+  ) !important;
+  border: 1px solid rgba(206, 150, 96, 0.46) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+div[class*="_TextBox_showName_"] {
+  color: rgba(240, 226, 200, 0.96) !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+/* 选项：引擎默认是「纯白 65% 底 + 暗红字」，和整套深色界面完全脱节。
+   改成深色玻璃 + 暖金细边，与文本框同一套材质；
+   注意不要碰 font-size / letter-spacing（台词三层叠字会错位）。 */
+div[class*="_Choose_item_"] {
+  background: linear-gradient(
+    100deg,
+    rgba(10, 14, 20, 0.88) 0%,
+    rgba(16, 20, 27, 0.82) 55%,
+    rgba(8, 11, 16, 0.90) 100%
+  ) !important;
+  color: rgba(238, 228, 208, 0.96) !important;
+  border: 1px solid rgba(206, 150, 96, 0.34) !important;
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(238, 228, 206, 0.05),
+    0 6px 22px rgba(0, 0, 0, 0.55);
+  transition: background 0.22s, border-color 0.22s, color 0.22s, transform 0.22s;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+div[class*="_Choose_item_outer_"]:hover div[class*="_Choose_item_"],
+div[class*="_Choose_item_"]:hover {
+  background: linear-gradient(
+    100deg,
+    rgba(46, 34, 22, 0.92) 0%,
+    rgba(26, 21, 16, 0.88) 100%
+  ) !important;
+  border-color: rgba(214, 158, 100, 0.78) !important;
+  color: rgba(248, 238, 218, 1) !important;
+  transform: translateX(6px);
+}
+
+/* 全屏文本（历史声明 / 每日态势 / 结局复盘）：
+   只加投影，让浅色纸面背景上的字也能读清；不改字号字距。 */
+#introContainer,
+#introContainer * {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92), 0 0 34px rgba(0, 0, 0, 0.6);
+}
+
+/* 全屏文本的实际字号：引擎把 -fontSize 映射成 280% / 350% / 420%，
+   在 2560×1440 画布上 350% 会大到装不下（尾声史实复盘的第 7 行被底部功能栏截断）。
+   这里统一收到 200%，长段落也能整屏放下，底部留白足够避开功能栏。 */
+#introContainer > div {
+  font-size: 200% !important;
+  line-height: 1.42 !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#introContainer > div > div {
+  padding: 2.1em 3.2em 2.1em 3.2em !important;
+}
+
+/* 态势面板用的地图偏亮，左侧压一层渐隐暗场，让白字站得住 */
+#introContainer {
+  background-image: radial-gradient(
+    118% 96% at 16% 46%,
+    rgba(3, 5, 9, 0.84) 0%,
+    rgba(3, 5, 9, 0.66) 30%,
+    rgba(3, 5, 9, 0.28) 56%,
+    rgba(3, 5, 9, 0.04) 78%,
+    rgba(3, 5, 9, 0) 100%
+  );
+}
+
+/* ============ 标题页 ============ */
+/* 按钮列表整体下移，避开 logo；左侧加一层暗色渐隐，保证文字可读 */
+div[class*="_Title_buttonList_"] {
+  padding-left: 96px !important;
+  padding-top: 34vh !important;
+  justify-content: flex-start !important;
+  background: linear-gradient(
+    90deg,
+    rgba(6, 8, 12, 0.86) 0%,
+    rgba(6, 8, 12, 0.66) 26%,
+    rgba(6, 8, 12, 0.22) 44%,
+    rgba(6, 8, 12, 0) 58%
+  ) !important;
+}
+
+div[class*="_Title_button_"] {
+  margin: 11px 0 !important;
+  padding: 0.82em 1.9em !important;
+  border-radius: 2px !important;
+  background: linear-gradient(
+    100deg,
+    rgba(28, 22, 16, 0.72) 0%,
+    rgba(14, 12, 10, 0.34) 100%
+  ) !important;
+  border-left: 1px solid rgba(206, 150, 96, 0.42);
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+div[class*="_Title_button_"]:hover {
+  background: linear-gradient(
+    100deg,
+    rgba(72, 48, 26, 0.86) 0%,
+    rgba(28, 22, 16, 0.5) 100%
+  ) !important;
+  border-left-color: rgba(238, 196, 140, 0.95);
+  transform: skew(-10deg) translateX(6px);
+}
+
+div[class*="_Title_button_text_"] {
+  font-size: 132% !important;
+  letter-spacing: 0.34em !important;
+  color: rgba(238, 228, 206, 0.95) !important;
+  font-weight: 500 !important;
+}
+
+/* 标题页 logo 位置 */
+div[class*="_Title_logo_"],
+img[class*="_Title_logo_"] {
+  top: 9vh !important;
+  left: 7vw !important;
+  max-width: 42vw !important;
+}
+
+/* 标题页标题图：引擎 Game_Logo 已关闭，改由 CSS 叠加 */
+div[class*="_Title_main_"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  top: 5.2vh;
+  width: 118vw;
+  height: 44vh;
+  background-image: url("./logo.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 40;
+  filter: drop-shadow(0 10px 34px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 26px rgba(214, 156, 96, 0.16));
+}
+
+/* 标题页兜底底板：引擎默认是 #fdfbfb→#dcddde 的浅灰，
+   splash 淡出的 1.5 秒里会先露出白花花的整屏。改成与主题一致的暗色。 */
+div[class*="_Title_backup_background_"] {
+  background: linear-gradient(
+    168deg,
+    #0b0d12 0%,
+    #15171c 46%,
+    #05060a 100%
+  ) !important;
+}
+
+/* 引擎内置的 _Logo_main_ 会把 Game_Logo 的图铺满整屏（background-size 未约束），
+   这里是第二道保险：即使 config 里误填了 Game_Logo 也不会变成巨字满屏。 */
+div[class*="_Logo_main_"] {
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  mix-blend-mode: screen;
+}
+
+/* 真凶：_Logo_Back_ 是一整层 #fff（z-index:14，压在标题图之上），
+   靠 5 秒 fadeout 才消失。本项目不用引擎 logo（已改 CSS 自绘），
+   这一层白板只会让 splash 淡出后露出 5 秒白屏，直接关掉。 */
+div[class*="_Logo_Back_"] {
+  display: none !important;
+}

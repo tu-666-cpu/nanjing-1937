@@ -1,0 +1,119 @@
+; 十二月七日
+setVar:dayLabel=十二月七日;
+changeBg:hills.jpg -next;
+bgm:wall.mp3 -next;
+playEffect:sfx-gun.mp3 -next;
+:【十二月七日 · 三面合击】
+jumpLabel:open_hold -when=tangshan==1;
+jumpLabel:open_pull -when=tangshan==0;
+jumpLabel:open_lost;
+
+label:open_hold;
+:日军炮兵与飞机整日不停。淳化、汤山、龙潭同时告急。
+:汤山正面还在。第66军剩下的人趴在打塌的战壕里，把日军第9师团的一只脚钉在山脚下。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:参谋组拟了一个方案，三面合击，把突进来的日军切一段下来。
+jumpLabel:open_end;
+
+label:open_pull;
+:日军炮兵与飞机整日不停。淳化、龙潭同时告急。
+:汤山方向没有枪声。第66军昨夜就撤进城了，那道山脊现在是空的，日军两个联队正沿着空阵地往西推。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:我们把汤山的口子自己让开了。参谋组的方案，是想用淳化、龙潭两面的反击把它兜回来。
+jumpLabel:open_end;
+
+label:open_lost;
+:日军炮兵与飞机整日不停。淳化、龙潭同时告急。
+:汤山一线昨日入夜前失守。第66军残部退到句容以西收拢，山脊上的阵地已经换了旗。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:参谋组拟了一个方案，三面合击，把突进来的日军切一段下来。汤山这一面，只能靠剩下两面替它顶住。
+jumpLabel:open_end;
+
+label:open_end;
+changeFigure:chen.png -id=R -right -next;
+陈参谋:第66军由南向北，第41师由北向南，第36师预备二团加战车连由西向东。
+changeFigure:none -id=R -next;
+刘参谋:三个方向，只要有一个方向慢半天，就是被人各个击破。
+
+label:c0_menu;
+changeFigure:tang.png -id=R -right -next;
+唐长官:打不打。
+choose:按方案三面合击:c0_o0|只出一个方向，试探性反击:c0_o1|不打，全线转固守待变:c0_o2;
+label:c0_o0;
+setVar:unit=unit-10;
+setVar:ammo=ammo-3;
+setVar:morale=morale-5;
+setVar:fort=fort+4;
+setVar:score=score-2;
+:三个方向都没能按时到位。战车连在半路被炮火打散，合击变成了三场遭遇战。
+changeFigure:none -id=R -next;
+刘参谋:是我拟的方案。我认。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:unit=unit-5;
+setVar:ammo=ammo-2;
+setVar:morale=morale+2;
+setVar:score=score+7;
+:第36师预备二团向西推了两公里，随即撤回。日军谨慎了一夜。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:让他们知道我们还会还手，就够了。
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:ammo=ammo+4;
+setVar:fort=fort+7;
+setVar:morale=morale-6;
+setVar:pressure=pressure+4;
+setVar:score=score+5;
+:全线转入守势，弹药和工事都保住了。城外阵地一点点被啃掉。
+changeFigure:ye.png -id=R -right -next;
+叶师长:等着挨打，也是打法。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+镇江弃守的消息到了。
+choose:把镇江撤下来的部队编入城防:c1_o0|命他们在江北集结，作为退路掩护:c1_o1|并入第36师，充实预备队:c1_o2;
+label:c1_o0;
+setVar:unit=unit+9;
+setVar:ctrl=ctrl+3;
+setVar:score=score+8;
+:镇江退下来的两个团连夜过江，直接补进城垣。他们熟地形，也熟怎么撤退。
+changeFigure:none -id=R -next;
+刘参谋:这些人知道江在哪边。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:retreat=retreat+12;
+setVar:pressure=pressure+4;
+setVar:score=score+6;
+setVar:intl=intl-4;
+:两个团留在浦口一线。城里的兵听说了，心里多了一条后路。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:后路这种东西，有和没有，士气差一半。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:unit=unit+5;
+setVar:fort=fort+4;
+setVar:score=score+4;
+:第36师一下厚了不少。师长说兵够用，就是枪不够。
+changeFigure:none -id=R -next;
+刘参谋:什么时候都是枪不够。
+jumpLabel:c1_end;
+label:c1_end;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+
+:【史实对照】十二月七日，日军在炮兵与航空火力掩护下全面猛攻。卫戍司令部曾组织三面合击，因协同不力未能奏效。
+:同日镇江弃守，南京以东的长江防线出现缺口。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day08.txt;

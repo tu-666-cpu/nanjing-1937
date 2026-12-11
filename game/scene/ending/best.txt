@@ -1,0 +1,20 @@
+; ================= 结局 D：最佳推演 =================
+setVar:grade=4;
+changeBg:memorial.jpg -next;
+bgm:memorial.mp3 -next;
+playEffect:sfx-bell.mp3 -next;
+:【十二月十三日 · 城陷，但队伍还在】
+:这不是胜利。南京仍然在十三日陷落，紫金山上的炮声在十二日夜里就停了。
+:但撤退是有组织的：命令写在纸上，传令兵两人一组，挹江门按时打开，船队按册靠岸。
+:江北清点，成建制过江的部队比历史上多出数万人。这些人后来去了武汉、去了重庆，继续打了八年。
+:下关的市民疏散从五日开始，先后送走了十几万人。他们中的大多数，活过了那个冬天。
+
+:【组织度评分】
+:组织分 {d_score}　市民疏散 {d_evac}　撤退组织 {d_retreat}
+:城防压力 {d_pressure}　士气 {d_morale}　指挥控制 {d_ctrl}
+:总评 {d_total}
+:评价：指挥的意义，不在于把败仗打成胜仗，而在于败的时候，把能带走的人和东西带走。
+
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/coda.txt;

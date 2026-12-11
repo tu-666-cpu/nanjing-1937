@@ -1,0 +1,126 @@
+; 十二月九日
+setVar:dayLabel=十二月九日;
+changeBg:wall.jpg -next;
+bgm:council.mp3 -next;
+playEffect:sfx-alarm.mp3 -next;
+:【十二月九日 · 劝降】
+:日军第9师团抵光华门，第114师团抵雨花台南，第6师团抵雨花台西。
+:飞机在城上空撒下松井石根署名的劝降通牒，限次日正午答复。
+changeFigure:chen.png -id=L -left -next;
+陈参谋:通牒说，开城可以“保全城内军民”。
+changeFigure:tang.png -id=R -right -next;
+唐长官:回电。卫参作字第36号——绝对不投降。
+
+label:c0_menu;
+唐长官:这个答复，你怎么看。
+choose:支持，公开宣读，全军皆知:c0_o0|支持，但不公开，避免刺激日军:c0_o1|建议留一条谈判余地，被否决:c0_o2;
+label:c0_o0;
+setVar:morale=morale+10;
+setVar:pressure=pressure+6;
+setVar:score=score+6;
+setVar:intl=intl+7;
+:答复在各部队宣读。城墙上有人喊了三声“死守”，喊完就没人说话了。
+changeFigure:liu.png -id=R -right -next;
+刘参谋:士气是上去了，代价是明天开始不会有任何缓冲。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:morale=morale+4;
+setVar:ctrl=ctrl+5;
+setVar:score=score+8;
+:答复只传到师以上。日军第二天照常进攻，火力没有额外加码。
+changeFigure:none -id=R -next;
+陈参谋:不该说的话，一句也没说。
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:ctrl=ctrl-6;
+setVar:morale=morale+2;
+setVar:score=score+3;
+:建议记录在案，随即被划掉。你和唐长官之间，多了一层没说破的东西。
+changeFigure:tang.png -id=R -right -next;
+唐长官:这种话，以后不要再提。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+光华门被坦克炮轰开缺口，少数日军突入城门洞。
+choose:调宪兵教导二团与第87师反击:c1_o0|只封堵缺口，不反击:c1_o1|放弃光华门段，退守内线:c1_o2;
+label:c1_o0;
+setVar:unit=unit-6;
+setVar:ammo=ammo-2;
+setVar:fort=fort+4;
+setVar:pressure=pressure-5;
+setVar:score=score+9;
+:反击在午夜前把城门洞清了。城墙缺了一角，用沙袋和尸体堵上。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:教导二团打光了两个连。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:fort=fort+6;
+setVar:ammo=ammo-1;
+setVar:pressure=pressure-2;
+setVar:score=score+5;
+:缺口用枕木、铁门、沙袋层层封死。城门洞里还留着日军的钢盔。
+changeFigure:liu.png -id=R -right -next;
+刘参谋:堵住了，可他们知道门在哪。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:unit=unit+2;
+setVar:fort=fort-8;
+setVar:morale=morale-6;
+setVar:pressure=pressure+6;
+setVar:score=score-4;
+:光华门段放弃。日军在城墙上架起了机枪，往下扫射整条街。
+changeFigure:none -id=R -next;
+陈参谋:城墙是两面用的。
+jumpLabel:c1_end;
+label:c1_end;
+
+label:c2_menu;
+雨花台方向，第88师请求增援。
+choose:从第36师抽一个团上去:c2_o0|不增援，命88师自行固守:c2_o1|增援，并把雨花台的弹药基数加倍:c2_o2;
+label:c2_o0;
+setVar:unit=unit-3;
+setVar:fort=fort+5;
+setVar:pressure=pressure-4;
+setVar:score=score+8;
+:一个团连夜上雨花台。第二天中午，这个团只剩下两个营的架子。
+changeFigure:liu.png -id=R -right -next;
+刘参谋:雨花台是个磨盘。
+jumpLabel:c2_end;
+label:c2_o1;
+setVar:fort=fort-3;
+setVar:morale=morale-4;
+setVar:pressure=pressure+5;
+setVar:score=score+3;
+:88师没有再要人。他们在阵地上守到最后一刻，然后退回中华门。
+changeFigure:none -id=R -next;
+陈参谋:他们没说什么。就是没再发电报。
+jumpLabel:c2_end;
+label:c2_o2;
+setVar:ammo=ammo-4;
+setVar:fort=fort+8;
+setVar:pressure=pressure-7;
+setVar:score=score+7;
+:弹药连夜送上去。雨花台多守了一天，城内的弹药储备见底。
+changeFigure:liu.png -id=R -right -next;
+刘参谋:这一仗，是把明天的子弹今天打完。
+jumpLabel:c2_end;
+label:c2_end;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+
+:【史实对照】十二月九日，日军进抵光华门、雨花台一线，飞机撒下松井石根的劝降通牒。
+:唐生智以“卫参作字第36号”命令拒绝投降。光华门当日被坦克炮三次攻击，少数日军突入城门洞，被宪兵教导二团与第87师反击清除。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day10.txt;

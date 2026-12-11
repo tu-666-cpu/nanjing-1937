@@ -1,0 +1,44 @@
+; ============================================
+; 《金陵1937：最后的八天》
+; 入口场景：历史声明 + 变量初始化 + 序章
+; ============================================
+
+setVar:unit=100;
+setVar:ammo=60;
+setVar:fort=55;
+setVar:morale=58;
+setVar:evac=10;
+setVar:retreat=30;
+setVar:intl=35;
+setVar:pressure=10;
+setVar:score=0;
+setVar:ctrl=32;
+setVar:boats=0;
+; 汤山处置：-1 未决 / 0 调回城内 / 1 死守 / 2 打完就退
+setVar:tangshan=-1;
+
+setTextbox:hide;
+changeBg:memorial.jpg -next;
+intro:本作是严肃历史推演。|一九三七年十二月，南京。|你将以卫戍司令部参谋的身份，走过城陷前的八天。|所有分支依据公开史料推演，不试图改写结局，也不以苦难为娱乐。|谨以此作，纪念南京大屠杀死难同胞。 -hold;
+setTextbox:on;
+
+changeBg:map.jpg -next;
+intro:【推演规则】|你的每一次抉择，都会改变六项数值：|组织分、市民疏散、撤退组织——正面的组织成果；|城防压力、士气、指挥控制——影响全局的状态。|八天结束后，总评 = 组织分 + 市民疏散 + 撤退组织 − 城防压力。|总评与士气、压力、工事、船只共同决定你的结局。|请谨慎权衡——不同的抉择，会把你带向不同的结局。 -fontSize=small -delayTime=560 -backgroundColor=rgba(6,8,13,0.62) -fontColor=rgba(242,234,212,1) -hold;
+setTextbox:on;
+
+changeBg:ops_room.jpg -next;
+bgm:wall.mp3 -next;
+:民国二十六年十二月五日，拂晓。
+:城外东南方向，枪炮声一阵一阵滚过来，像远处的闷雷。
+:你站在铺满城防图的长桌前。图上用红蓝铅笔划出的五道口子——句容、汤山、淳化、牛首山、龙潭。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:淞沪退下来的部队还没收拢，日军三个师团已经压到外围了。
+刘参谋:五条口子，我们哪一条都堵不严。
+changeFigure:tang.png -id=R -right -next;
+唐长官:说结论。
+刘参谋:守不住。问题是，怎么守这八天。
+:唐长官没有立刻说话。他把手里的红铅笔搁下，抬头看向你。
+唐长官:你说，今天先做哪一件。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day05.txt;

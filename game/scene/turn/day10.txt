@@ -1,0 +1,126 @@
+; 十二月十日
+setVar:dayLabel=十二月十日;
+changeBg:wall.jpg -next;
+bgm:wall.mp3 -next;
+playEffect:sfx-blast.mp3 -next;
+:【十二月十日 · 总攻】
+:正午过后，松井下达总攻命令。全线同时开火。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:光华门两侧城墙被轰开缺口，自佳至真，被敌突破三次。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:第156师组织了敢死队，从城墙上坠下去，用火攻封城门洞。
+changeFigure:none -id=R -next;
+刘参谋:人回不来的。
+
+label:c0_menu;
+敢死队，批不批。
+choose:批准，并给足火油与手榴弹:c0_o0|批准，但只给一半物资:c0_o1|不批，改为炮火封锁城门洞:c0_o2;
+label:c0_o0;
+setVar:unit=unit-5;
+setVar:ammo=ammo-2;
+setVar:fort=fort+8;
+setVar:morale=morale+9;
+setVar:pressure=pressure-8;
+setVar:score=score+10;
+:十几个人坠下城墙，火起的时候，城门洞里的枪声停了。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:缺口堵住了。名单我留着。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:unit=unit-4;
+setVar:ammo=ammo-1;
+setVar:fort=fort+5;
+setVar:morale=morale+4;
+setVar:score=score+6;
+:火没能一次烧透，第二次才封住。回来的人比预想的少。
+changeFigure:none -id=R -next;
+刘参谋:省下的那点火油，是拿人命换的。
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:ammo=ammo-3;
+setVar:fort=fort+3;
+setVar:morale=morale-5;
+setVar:score=score+2;
+:炮火封了半夜，城门洞暂时安静。第二天日军换了打法，从侧面挖洞。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:他们学得比我们快。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+第88师退守核心阵地。城内要不要打巷战。
+choose:调粤军入城，逐屋设防:c1_o0|不进城，把兵力留在城墙上:c1_o1|把粤军调去守下关与挹江门:c1_o2;
+label:c1_o0;
+setVar:fort=fort+10;
+setVar:unit=unit-6;
+setVar:evac=evac-6;
+setVar:score=score+8;
+setVar:intl=intl-5;
+:粤军在中华门内几条街筑起街垒。市民被要求撤到城北，很多人不肯走。
+changeFigure:ye.png -id=R -right -next;
+叶师长:巷战一开，这城就没了。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:fort=fort+4;
+setVar:unit=unit-2;
+setVar:score=score+5;
+:城墙上的火力密度上去了。城内还是空的，一旦破城，没有第二道线。
+changeFigure:none -id=R -next;
+刘参谋:所有的鸡蛋，都在这一道墙上。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:retreat=retreat+12;
+setVar:ctrl=ctrl+6;
+setVar:fort=fort-4;
+setVar:score=score+7;
+:粤军移到江边。城防薄了，退路厚了。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:这是我今天听到最像人话的一道命令。
+jumpLabel:c1_end;
+label:c1_end;
+
+label:c2_menu;
+城内开始出现溃兵，纠察线要不要设。
+choose:设纠察线，收容溃兵重新编队:c2_o0|设纠察线，只拦不编:c2_o1|不设，任由部队自行归建:c2_o2;
+label:c2_o0;
+setVar:unit=unit+8;
+setVar:ctrl=ctrl+10;
+setVar:score=score+10;
+:三个收容点设在鼓楼、新街口、挹江门内。散兵被就地编班，发枪发弹。
+萧队长:收容了四千多人，都是能打的。
+jumpLabel:c2_end;
+label:c2_o1;
+setVar:ctrl=ctrl+6;
+setVar:unit=unit+2;
+setVar:score=score+5;
+:溃兵被挡在路口，蹲在墙根。有人哭，有人骂，有人睡着了。
+changeFigure:none -id=R -next;
+刘参谋:拦住了人，没用上人。
+jumpLabel:c2_end;
+label:c2_o2;
+setVar:ctrl=ctrl-10;
+setVar:retreat=retreat-8;
+setVar:score=score-6;
+:街上到处是找不到建制的兵。他们往江边去，越走越多。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:今天散的，明天就收不回来了。
+jumpLabel:c2_end;
+label:c2_end;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+
+:【史实对照】十二月十日，日军发起总攻。光华门两侧城墙被轰开缺口，自佳至真被突破三次。
+:第156师组织敢死队坠城火攻，歼灭城门洞内日军。第88师退守核心阵地，第66军调入城内构筑巷战工事。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day11.txt;

@@ -1,0 +1,20 @@
+; ================= 结局 A：更早崩溃 =================
+setVar:grade=1;
+changeBg:wall.jpg -next;
+bgm:ending.mp3 -next;
+playEffect:sfx-bell.mp3 -next;
+:【十二月十三日 · 城破】
+:城墙在凌晨两处同时被突破。指挥系统在更早的时候就已经断了。
+:各部队各自为战，命令传不到团，团传不到连。
+:下关江边没有船队，没有收容线，没有人告诉士兵往哪个渡口去。
+:江水很冷。很多人没有到对岸。
+
+:【组织度评分】
+:组织分 {d_score}　市民疏散 {d_evac}　撤退组织 {d_retreat}
+:城防压力 {d_pressure}　士气 {d_morale}　指挥控制 {d_ctrl}
+:总评 {d_total}
+:评价：指挥系统未能维持到最后一刻。城陷的时间比历史更早，代价落在最没有准备的人身上。
+
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/coda.txt;

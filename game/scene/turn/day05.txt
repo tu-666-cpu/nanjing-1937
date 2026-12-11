@@ -1,0 +1,124 @@
+; 十二月五日
+setVar:dayLabel=十二月五日;
+changeBg:ops_room.jpg -next;
+bgm:wall.mp3 -next;
+playEffect:sfx-gun.mp3 -next;
+:【十二月五日 · 外围防线】
+:天没亮，句容方向的炮声先响。日军第16师团的前锋已经压到汤山以东。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:外围五个要点，我们每个点都缺一个团。
+刘参谋:现在只有三条路走得通，走哪条，另外两条就空着。
+
+label:c0_menu;
+changeFigure:tang.png -id=R -right -next;
+唐长官:先定外围。
+choose:从城内抽两个团，增援汤山与淳化:c0_o0|保留预备队，外围只做迟滞:c0_o1|不等命令，先开始疏散下关一带的市民:c0_o2;
+label:c0_o0;
+setVar:fort=fort+6;
+setVar:unit=unit-4;
+setVar:pressure=pressure-4;
+setVar:score=score+4;
+:两个团连夜出城。汤山的阵地多撑了一天，城内的预备队却空了。
+changeFigure:none -id=R -next;
+刘参谋:增援是拿城里的骨头去填城外的口子。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:fort=fort+3;
+setVar:ammo=ammo-1;
+setVar:morale=morale-2;
+setVar:score=score+6;
+:命令改为节节抵抗，打完就退。外围守军怨气很重，但城里的底子保住了。
+刘参谋:迟滞能换时间，换不来人心。
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:evac=evac+16;
+setVar:morale=morale-2;
+setVar:pressure=pressure+3;
+setVar:score=score+9;
+:宪兵沿街敲锣。渡口的队伍从早上排到天黑，很多人只带了一个包袱。
+changeFigure:zhou.png -id=R -right -next;
+周先生:肯让我们走，就是还认我们这支军队。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+changeFigure:ye.png -id=R -right -next;
+叶师长:第66军在汤山，是守是退，请给一句话。
+choose:死守汤山，不许后退:c1_o0|打完就退，保存建制:c1_o1|把汤山的兵调回城内修工事:c1_o2;
+label:c1_o0;
+setVar:tangshan=1;
+setVar:morale=morale+7;
+setVar:unit=unit-9;
+setVar:fort=fort+2;
+setVar:score=score+3;
+:叶肇部在汤山硬顶了一整天，日军夜里退了五六公里。代价是几个营打残了。
+叶师长:阵地还在，人少了一半。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:tangshan=2;
+setVar:unit=unit-3;
+setVar:morale=morale-4;
+setVar:fort=fort-3;
+setVar:score=score+7;
+:66军趁夜脱离，退到句容以西。汤山丢了，但部队还在。
+changeFigure:none -id=R -next;
+刘参谋:退得整齐，比守得悲壮有用。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:tangshan=0;
+setVar:fort=fort+9;
+setVar:morale=morale-6;
+setVar:pressure=pressure+5;
+setVar:score=score+2;
+:部队回城，砖石、枕木、铁轨全拆下来加固城垣。城外的口子彻底敞开。
+刘参谋:城墙厚了三尺，城外一个人也没有了。
+jumpLabel:c1_end;
+label:c1_end;
+
+label:c2_menu;
+changeFigure:xiao.png -id=R -right -next;
+萧队长:下关的船，眼下没人管。
+choose:宪兵登记所有船只，统一调度:c2_o0|派宪兵维持渡口秩序，不封船:c2_o1|暂不动，兵力先紧着城防:c2_o2;
+label:c2_o0;
+setVar:boats=boats+1;
+setVar:retreat=retreat+10;
+setVar:ctrl=ctrl+8;
+setVar:score=score+8;
+:民船、小火轮、驳船一律编号。船户骂声不断，但账册立起来了。
+萧队长:到时候有册子，就不用抢。
+jumpLabel:c2_end;
+label:c2_o1;
+setVar:evac=evac+8;
+setVar:ctrl=ctrl+4;
+setVar:score=score+5;
+:渡口设了纠察线，队伍勉强排成两列。船少人多，还是挤。
+changeFigure:zhou.png -id=R -right -next;
+周先生:排队总比踩踏好。
+jumpLabel:c2_end;
+label:c2_o2;
+setVar:fort=fort+3;
+setVar:retreat=retreat-8;
+setVar:score=score-4;
+:渡口无人过问。船只散在江汊里，谁也说不清有多少。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:今天省一个排，将来要拿一个师去补。
+jumpLabel:c2_end;
+label:c2_end;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+
+:【史实对照】十二月五日，日军开始进攻南京外围阵地，第66军叶肇部在句容、汤山一带抵抗。
+:卫戍司令部此时尚未完成兵力收拢，外围与城垣之间没有成体系的纵深。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day06.txt;

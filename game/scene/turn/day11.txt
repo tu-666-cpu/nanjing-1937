@@ -1,0 +1,96 @@
+; 十二月十一日
+setVar:dayLabel=十二月十一日;
+changeBg:ops_room.jpg -next;
+bgm:council.mp3 -next;
+playEffect:sfx-telegraph.mp3 -next;
+:【十二月十一日 · 三封电报】
+:紫金山方向，第16师团猛攻一整日，教导总队没有退。杨坊山、银孔山却丢了。
+:中华门城门被毁。下午到深夜，蒋介石从武汉连发三封电报。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:第三封说得很明白——如情势不能久持，可相机撤退，以图整理而期反攻。
+changeFigure:tang.png -id=R -right -next;
+唐长官:二十四时，下卫参作第44号。继续死守，非有命令不得放弃，违者按连坐法治罪。
+
+label:c0_menu;
+两份命令，一份给下面，一份给上面。你要哪一份先发。
+choose:先发第44号死守令，撤退电压下:c0_o0|两份同时下发，让各师自行掌握:c0_o1|先发撤退电，死守令只作对外表态:c0_o2;
+label:c0_o0;
+setVar:morale=morale+8;
+setVar:retreat=retreat-14;
+setVar:pressure=pressure+6;
+setVar:score=score+4;
+setVar:intl=intl+6;
+:死守令传到各师。有人松了一口气，有人当场把电报摔了。
+changeFigure:ye.png -id=R -right -next;
+叶师长:守到死，也得有个说法。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:ctrl=ctrl-8;
+setVar:retreat=retreat+6;
+setVar:morale=morale-4;
+setVar:score=score+6;
+:两份电报同时到。各师师长连夜互相打电话，谁也不敢先动。
+changeFigure:none -id=R -next;
+刘参谋:命令一多，就等于没有命令。
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:retreat=retreat+16;
+setVar:ctrl=ctrl+6;
+setVar:morale=morale-6;
+setVar:pressure=pressure+3;
+setVar:score=score+11;
+setVar:intl=intl-8;
+:各师开始悄悄做渡江准备。对外，第44号令照旧张贴在城门口。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:两套命令，两本账。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+萧队长:下关的船，只够装两万人。城里有十万。
+choose:秘密征集民船，按部队分配吨位:c1_o0|先保机关与伤员过江:c1_o1|不做安排，等正式命令:c1_o2;
+label:c1_o0;
+setVar:boats=boats+2;
+setVar:retreat=retreat+14;
+setVar:evac=evac+4;
+setVar:score=score+10;
+:船户被连夜请到三汊河，按吨位编号。每条船配一个联络兵。
+萧队长:名单定了，就看有没有命上船。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:retreat=retreat+8;
+setVar:morale=morale-3;
+setVar:unit=unit-4;
+setVar:score=score+7;
+setVar:intl=intl-4;
+:机关人员与重伤员先走。部队知道了，有人说应该，有人不说话。
+changeFigure:none -id=R -next;
+刘参谋:先走的人，回头看了一眼城墙。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:retreat=retreat-12;
+setVar:score=score-8;
+:江边没有一条船是编好的。命令下来的时候，所有人一起往江边跑。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:最坏的一种。
+jumpLabel:c1_end;
+label:c1_end;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+setVar:pressure=pressure-5 -when=intl>=55;
+
+:【史实对照】十二月十一日，第16师团猛攻紫金山，教导总队激战终日，日军无进展，但杨坊山、银孔山失守。
+:中华门城门被毁。蒋介石当日三次电令撤退。唐生智于二十四时下达“卫参作第44号”，令继续死守。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day12.txt;

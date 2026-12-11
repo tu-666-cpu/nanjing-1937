@@ -1,0 +1,21 @@
+; ================= 结局 E：血战到底 =================
+setVar:grade=5;
+changeBg:wall.jpg -next;
+bgm:wall.mp3 -next;
+playEffect:sfx-gun.mp3 -next;
+:【十二月十三日 · 血战到底】
+:你把每一段城墙、每一处街垒都修到了能修的程度。沙袋、拒马、工事编号，一样一样落在纸上。
+:十二日，城外的阵地一个个被突破，但城内的防线没有崩。守军退进预设的街垒，逐巷争夺。
+:十三日拂晓，日军入城。紫金山上的炮声停了，但城里的枪声没有停。
+:到最后一刻，仍有部队成建制地在街垒里战斗。他们比谁都清楚结局，也比谁都像一支军队。
+:南京没有守住——没有人能守住。但守军战斗到了最后一刻，这是这座城最后的倔强。
+
+:【组织度评分】
+:组织分 {d_score}　市民疏散 {d_evac}　撤退组织 {d_retreat}
+:城防压力 {d_pressure}　士气 {d_morale}　指挥控制 {d_ctrl}
+:总评 {d_total}
+:评价：你把防御工事做到了极致。城陷了，但守军一直战斗到最后，没有溃散。
+
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/coda.txt;

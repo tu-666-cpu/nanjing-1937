@@ -1,0 +1,120 @@
+; 十二月十二日
+setVar:dayLabel=十二月十二日;
+changeBg:river.jpg -next;
+bgm:river.mp3 -next;
+playEffect:sfx-crowd.mp3 -next;
+:【十二月十二日 · 最后的命令】
+:雨花台失守，中华门被突破。日军从三个方向压进城。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:唐长官下午召集各师师长开会，下了“大部突围、一部渡江”的命令。
+刘参谋:口头补充了一句——第87师、第88师、第74军，可以渡江。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:口头补充没有写进命令。传达的时候，只有几个师长听见。
+
+label:c0_menu;
+命令怎么写。
+choose:按原样下达，口头补充不落纸:c0_o0|把口头补充写成正式命令，一并下发:c0_o1|不写补充，改命宪兵在各路口口头引导:c0_o2;
+label:c0_o0;
+setVar:ctrl=ctrl-10;
+setVar:retreat=retreat-10;
+setVar:score=score-4;
+:书面命令只有突围。口头补充在传令兵嘴里变成了各种版本。
+changeFigure:none -id=R -next;
+刘参谋:一半部队往东突围，一半往江边跑。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:ctrl=ctrl+12;
+setVar:retreat=retreat+12;
+setVar:score=score+12;
+:命令重新誊写，明确各师方向、渡口、时间。传令兵两人一组，走不同路线。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:这次每个团都拿到了同一张纸。
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:ctrl=ctrl+6;
+setVar:retreat=retreat+6;
+setVar:evac=evac+4;
+setVar:score=score+8;
+:宪兵在挹江门、三汊河、煤炭港设了引导哨，举着写了渡口的木牌。
+萧队长:纸会丢，人不会。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+挹江门。第36师还在按死守令封锁城门。
+choose:立即命令36师开门，宪兵接管城门:c1_o0|只开一侧，分批放行:c1_o1|维持封锁，按原令执行:c1_o2;
+label:c1_o0;
+setVar:ctrl=ctrl+10;
+setVar:retreat=retreat+14;
+setVar:score=score+12;
+:城门在午夜前打开。人流涌出去，宪兵手拉手在两侧排成人墙。
+萧队长:门开了，就没法再关。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:ctrl=ctrl+6;
+setVar:retreat=retreat+8;
+setVar:score=score+7;
+:一侧城门，一次放一个团。队伍排到半夜，后面的人开始往前挤。
+changeFigure:none -id=R -next;
+刘参谋:分批是对的，可时间不够。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:ctrl=ctrl+4;
+setVar:retreat=retreat-16;
+setVar:morale=morale-8;
+setVar:score=score-10;
+:城门没开。城里的部队开始自己找路，有人翻城墙，有人往江里跳。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:这是今天最坏的一件事。
+jumpLabel:c1_end;
+label:c1_end;
+
+label:c2_menu;
+江边。船不够，人越来越多。
+choose:宪兵在江边设收容线，按建制上船:c2_o0|优先送市民与伤员:c2_o1|各自渡江，不做组织:c2_o2;
+label:c2_o0;
+setVar:retreat=retreat+14;
+setVar:ctrl=ctrl+8;
+setVar:unit=unit+4;
+setVar:score=score+12;
+:建制完整的部队先上。散兵被编成临时连，最后也上了几条驳船。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:到江北清点，人数比预想的多。
+jumpLabel:c2_end;
+label:c2_o1;
+setVar:evac=evac+16;
+setVar:retreat=retreat-4;
+setVar:unit=unit-6;
+setVar:score=score+9;
+:老人、孩子、伤员先上船。有军官站在岸边，把自己的位置让了出去。
+changeFigure:zhou.png -id=R -right -next;
+周先生:这条江，今天记住了很多人。
+jumpLabel:c2_end;
+label:c2_o2;
+setVar:retreat=retreat-18;
+setVar:unit=unit-12;
+setVar:ctrl=ctrl-12;
+setVar:score=score-12;
+:江面上全是人和木板。有人游到一半就没了力气。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:我喊了一夜，没人听我的。
+jumpLabel:c2_end;
+label:c2_end;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+
+:【史实对照】十二月十二日，雨花台失守，中华门被突破。唐生智当日下午下达“大部突围、一部渡江”命令，并口头补充第87师、第88师、第74军可渡江。
+:口头补充未写入书面命令，加之挹江门封堵、船只匮乏，撤退演变为溃退。十二月十三日，南京沦陷。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:ending/route.txt;

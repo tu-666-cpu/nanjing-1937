@@ -1,0 +1,140 @@
+; 十二月六日
+setVar:dayLabel=十二月六日;
+changeBg:wall.jpg -next;
+bgm:wall.mp3 -next;
+:【十二月六日 · 搜索队】
+:淳化镇外，一支百余人的搜索队与日军四五百人遭遇，打了四五个小时。
+changeFigure:liu.png -id=L -left -next;
+刘参谋:打退了。死伤大半。
+刘参谋:这种仗，打赢了也是亏的。可要是不打，明天就轮到城门口。
+
+label:c0_menu;
+changeFigure:tang.png -id=R -right -next;
+唐长官:战报怎么写。
+choose:如实上报“死伤泰半”，不夸大:c0_o0|写成“击退敌军”，提振士气:c0_o1|压下不报，免得动摇人心:c0_o2;
+label:c0_o0;
+setVar:ctrl=ctrl+6;
+setVar:morale=morale-2;
+setVar:score=score+9;
+:电报照实发了。战区回电只有四个字：知道了。
+changeFigure:none -id=R -next;
+刘参谋:上面不爱看真话，可下面的兵知道我们没骗人。
+jumpLabel:c0_end;
+label:c0_o1;
+setVar:morale=morale+6;
+setVar:ctrl=ctrl-5;
+setVar:score=score-3;
+setVar:intl=intl-3;
+jumpLabel:paper_pull -when=tangshan==0;
+jumpLabel:paper_lost -when=tangshan==2;
+:报纸登了“汤山大捷”。城里放了一串鞭炮，前线没人笑。
+changeFigure:ye.png -id=R -right -next;
+叶师长:仗是我们打的，话是别人说的。
+jumpLabel:paper_end;
+
+label:paper_pull;
+:报纸登了“淳化大捷”。前线没人笑——汤山那边两天没开过枪，报上写的胜仗，是拿空阵地换来的。
+changeFigure:ye.png -id=R -right -next;
+叶师长:我没打过那一仗。
+jumpLabel:paper_end;
+
+label:paper_lost;
+:报纸登了“汤山外围大捷”。城里放了一串鞭炮，前线没人笑——汤山前天夜里就丢了。
+changeFigure:ye.png -id=R -right -next;
+叶师长:山都丢了，还大捷。
+jumpLabel:paper_end;
+
+label:paper_end;
+jumpLabel:c0_end;
+label:c0_o2;
+setVar:morale=morale+2;
+setVar:ctrl=ctrl-8;
+setVar:score=score-5;
+:战报进了抽屉。第三天，别的部队从伤兵嘴里听到了另一个版本。
+changeFigure:xiao.png -id=R -right -next;
+萧队长:瞒得住上面，瞒不住底下。
+jumpLabel:c0_end;
+label:c0_end;
+
+label:c1_menu;
+changeFigure:none -id=R -next;
+刘参谋:淞沪退下来的残部，还有一万多人没有建制。
+choose:整编成三个补充团，编入城防:c1_o0|全部编入教导总队，集中使用:c1_o1|先发路费，愿走的放走:c1_o2;
+label:c1_o0;
+setVar:unit=unit+12;
+setVar:ctrl=ctrl+5;
+setVar:ammo=ammo-1;
+setVar:score=score+10;
+:三天里把散兵按原籍、原番号重新编队。军官不够，就从教导总队抽人。
+刘参谋:这些人打过淞沪，只要有人带，就能打。
+jumpLabel:c1_end;
+label:c1_o1;
+setVar:unit=unit+7;
+setVar:morale=morale+3;
+setVar:ctrl=ctrl-4;
+setVar:score=score+3;
+:教导总队一夜之间多出几千人，口粮、枪械、指挥全乱了套。
+changeFigure:chen.png -id=R -right -next;
+陈参谋:兵是好兵，就是不认长官。
+jumpLabel:c1_end;
+label:c1_o2;
+setVar:unit=unit-6;
+setVar:morale=morale-5;
+setVar:evac=evac+6;
+setVar:score=score-2;
+:一夜走了三千人。有人往江北，有人往乡下，也有人只是不想死在这座城里。
+changeFigure:zhou.png -id=R -right -next;
+周先生:他们也是人。
+jumpLabel:c1_end;
+label:c1_end;
+
+changeBg:street.jpg -next;
+label:c2_menu;
+changeFigure:xiao.png -id=R -right -next;
+萧队长:城里开始有抢米的了。
+choose:设纠察线，抢者就地枪决:c2_o0|开仓放粮，按户登记发放:c2_o1|交给警察厅，军队不介入:c2_o2;
+label:c2_o0;
+setVar:ctrl=ctrl+10;
+setVar:morale=morale-6;
+setVar:score=score+5;
+setVar:intl=intl-5;
+:枪声响了两次。米店门口再没人挤，队伍安静得可怕。
+萧队长:秩序回来了，人心没有。
+jumpLabel:c2_end;
+label:c2_o1;
+setVar:evac=evac+10;
+setVar:morale=morale+4;
+setVar:ammo=ammo-1;
+setVar:score=score+9;
+setVar:intl=intl+6;
+:几处官仓打开，按户发米。队伍排了一整天，没有发生踩踏。
+changeFigure:zhou.png -id=R -right -next;
+周先生:这一仓米，比一个团管用。
+jumpLabel:c2_end;
+label:c2_o2;
+setVar:ctrl=ctrl-6;
+setVar:score=score-4;
+:警察厅人手不够，抢米的事压下去一半，剩下的一半变成了暗抢。
+changeFigure:none -id=R -next;
+刘参谋:不介入也是一种决定。
+jumpLabel:c2_end;
+label:c2_end;
+changeBg:wall.jpg -next;
+
+setVar:unit=unit-6;
+setVar:ammo=ammo-3;
+setVar:morale=morale-3;
+setVar:pressure=pressure+9;
+; 弹药下限：任何路径都不让面板读到负数
+jumpLabel:ammo_guard -when=ammo>=0;
+setVar:ammo=0;
+label:ammo_guard;
+
+:【史实对照】十二月六日，日军第9师团、第16师团继续猛攻外围，汤山一线反复争夺。
+:同日，卫戍司令部开始收拢淞沪撤退的残部，但建制残缺、指挥关系混乱的问题始终没有解决。
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+callScene:sys/panel.txt;
+changeFigure:none -id=L -next;
+changeFigure:none -id=R -next;
+changeScene:turn/day07.txt;
