@@ -1,10 +1,10 @@
 ; 十二月八日
 setVar:dayLabel=十二月八日;
+; 转场：态势图推近 → 穿云 → 落到城墙（视频末帧即 wall.jpg，播完无缝接上）
+playVideo:trans_map.mp4;
 changeBg:wall.jpg -next;
 bgm:wall.mp3 -next;
 :【十二月八日 · 复廓】
-; 转场：态势图推近 → 穿云 → 落到城墙
-playVideo:trans_map.mp4;
 jumpLabel:open_hold -when=tangshan==1;
 jumpLabel:open_pull -when=tangshan==0;
 jumpLabel:open_lost;

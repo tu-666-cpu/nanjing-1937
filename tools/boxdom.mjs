@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const EDGE='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const URL_=process.env.GAME_URL||'http://127.0.0.1:5273/';
 const PORT=Number(process.env.CDP_PORT||9388);
-const SHOT='D:/金陵1937：最后八天/_shots';
+const SHOT = process.cwd() + '/_shots';
 mkdirSync(SHOT+'/prof'+PORT,{recursive:true});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const proc=spawn(EDGE,['--headless=new','--disable-gpu','--hide-scrollbars','--mute-audio','--remote-debugging-port='+PORT,'--user-data-dir='+SHOT+'/prof'+PORT,'--window-size=1600,900','--no-first-run','--no-default-browser-check',URL_],{stdio:'ignore'});

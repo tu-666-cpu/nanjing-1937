@@ -2,7 +2,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 
-const ROOT = 'D:/金陵1937：最后八天';
+const ROOT = process.cwd();
 const SCENE = join(ROOT, 'game/scene');
 const GAME = join(ROOT, 'game');
 

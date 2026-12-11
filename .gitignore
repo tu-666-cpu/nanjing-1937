@@ -15,3 +15,6 @@ desktop.ini
 node_modules/
 __pycache__/
 *.pyc
+
+# 临时截图
+screenshots/mod-*.png

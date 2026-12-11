@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
-const ROOT = 'D:/金陵1937：最后八天';
+const ROOT = process.cwd();
 const tag = process.argv[2] || 'S';
 const maxSec = Number(process.argv[3] || 300);
 const everyN = Number(process.argv[4] || 12);

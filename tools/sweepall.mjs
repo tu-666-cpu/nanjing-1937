@@ -5,7 +5,7 @@ import fs from "node:fs";
 
 const PORT = process.argv[2] || "5273";
 const MAXC = Number(process.argv[3] || 400);
-const ROOT = "D:/金陵1937：最后八天";
+const ROOT = process.cwd();
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const DP = 9377;
 
@@ -116,7 +116,8 @@ for (let i = 0; i < MAXC; i++) {
     await sleep(230);
   }
   const m = await curMeta();
-  if (m === lastMeta) { stuck++; if (stuck > 26) { console.log("STUCK at", m); break; } }
+  const introOn = await ev(`(()=>{const i=document.getElementById('introContainer');return !!i&&getComputedStyle(i).display!=='none'})()`);
+  if (m === lastMeta && !introOn) { stuck++; if (stuck > 30) { console.log("STUCK at", m); break; } }
   else { stuck = 0; lastMeta = m; }
 }
 

@@ -1,9 +1,20 @@
 // 用官方 webgal-parser 校验所有场景脚本
 import { createRequire } from 'node:module';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
-const require = createRequire('D:/金陵1937：最后八天/_toolchain/parser/');
+// webgal-parser 不随仓库分发（体积大、随引擎版本变）。用之前装一次：
+//   npm i webgal-parser@4.6.7            # 装到本目录
+// 也可以装到 _toolchain/parser/ 下——这里会自己回落到那个位置。
+const require = (() => {
+  try {
+    const r = createRequire(import.meta.url);
+    r.resolve('webgal-parser');
+    return r;
+  } catch {
+    return createRequire(resolve('_toolchain', 'parser', 'probe.mjs'));
+  }
+})();
 const SceneParser = require('webgal-parser').default;
 const { ADD_NEXT_ARG_LIST, SCRIPT_CONFIG } = require('webgal-parser');
 

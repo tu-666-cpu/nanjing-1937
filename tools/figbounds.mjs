@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const URL_ = process.env.GAME_URL || 'http://127.0.0.1:5273/';
 const PORT = Number(process.env.CDP_PORT || 9411);
-const SHOT_DIR = 'D:/金陵1937：最后八天/_shots';
+const SHOT_DIR = process.cwd() + '/_shots';
 const PROFILE = SHOT_DIR + '/prof' + PORT;
 mkdirSync(PROFILE, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
