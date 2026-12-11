@@ -23,7 +23,7 @@ intro:本作是严肃历史推演。|一九三七年十二月，南京。|你将
 setTextbox:on;
 
 changeBg:map.jpg -next;
-intro:【推演规则】|你的每一次抉择，都会改变六项数值：|组织分、市民疏散、撤退组织——正面的组织成果；|城防压力、士气、指挥控制——影响全局的状态。|八天结束后，总评 = 组织分 + 市民疏散 + 撤退组织 − 城防压力。|总评与士气、压力、工事、船只共同决定你的结局。|请谨慎权衡——不同的抉择，会把你带向不同的结局。 -fontSize=small -delayTime=560 -backgroundColor=rgba(6,8,13,0.62) -fontColor=rgba(242,234,212,1) -hold;
+intro:【推演规则】|你的每一次抉择，都会改变九项数值。|可调动的实力：兵员、弹药、工事、船只；|可维系的状态：士气、指挥控制、国际观感；|可积累的成果：市民疏散、撤退组织。|八天结束后，总评 = 组织分 + 市民疏散 + 撤退组织 − 城防压力。|总评与士气、压力、工事、船只共同决定你的结局。|请谨慎权衡——不同的抉择，会把你带向不同的结局。 -fontSize=small -delayTime=560 -backgroundColor=rgba(6,8,13,0.62) -fontColor=rgba(242,234,212,1) -hold;
 setTextbox:on;
 
 changeBg:ops_room.jpg -next;
