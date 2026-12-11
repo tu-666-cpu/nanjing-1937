@@ -4,7 +4,7 @@ changeBg:wall.jpg -next;
 bgm:wall.mp3 -next;
 :【十二月八日 · 复廓】
 ; 转场：态势图推近 → 穿云 → 落到城墙
-video:trans_map.mp4;
+playVideo:trans_map.mp4;
 jumpLabel:open_hold -when=tangshan==1;
 jumpLabel:open_pull -when=tangshan==0;
 jumpLabel:open_lost;

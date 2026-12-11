@@ -4,6 +4,8 @@
 
 ![标题页](screenshots/01-title.jpg)
 
+**在线试玩**：<https://tu-666-cpu.github.io/nanjing-1937/> —— 打开就能玩，不用装任何东西。
+
 **如果只有一分钟**：跑起来之后点「开始游戏」，先看开头那段《推演规则》（它会告诉你屏幕上的九个数字分别是什么意思），然后走到 12 月 5 日第一张决策卡，随便选一个；想跳到结尾，点底栏的「快进」，一路点完八天，看结局和最后的史料复盘。整个过程不到五分钟。
 
 ---
@@ -24,7 +26,9 @@
 
 ## 怎么运行
 
-需要一个 Node.js（本机在 v24.19.0 上验证过）。项目自带一个零依赖静态服务器，不需要 `npm install`。
+**只想玩**：直接打开 <https://tu-666-cpu.github.io/nanjing-1937/>（GitHub Pages 上就是这个仓库本身，静态托管，没有后端）。
+
+**想在本地跑**：需要一个 Node.js（本机在 v24.19.0 上验证过）。项目自带一个零依赖静态服务器，不需要 `npm install`。
 
 **Windows：双击 `start-serve.cmd`**，浏览器会自动打开 <http://127.0.0.1:5273>。
 
@@ -165,4 +169,9 @@ node tools/sample-shots.mjs TAG 300 12 900   # 按步数采样截图
 
 ## 关于这个仓库
 
-这是 NCUAIX 团队选拔开放探索题的提交作品。制作过程、用过的 AI 工具、真实 prompt 原话、以及几次改变了做法的尝试，都写在 [PROCESS.md](PROCESS.md) 里。
+这是 NCUAIX 团队选拔开放探索题的提交作品。
+
+- 仓库：<https://github.com/tu-666-cpu/nanjing-1937>
+- 在线试玩：<https://tu-666-cpu.github.io/nanjing-1937/>
+
+制作过程、用过的 AI 工具、真实 prompt 原话、以及几次改变了做法的尝试，都写在 [PROCESS.md](PROCESS.md) 里。
